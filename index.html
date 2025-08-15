@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Mais Esperto que o Diabo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos aplicados a um container para evitar conflitos com temas de WordPress */
+        #infografico-container {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            padding: 1rem;
+        }
+        @media (min-width: 768px) {
+            #infografico-container {
+                padding: 2rem;
+            }
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .card {
+            background-color: #16213e;
+            border: 1px solid #0f3460;
+        }
+        .flow-item {
+            border: 2px solid #e94560;
+            background-color: rgba(233, 69, 96, 0.1);
+        }
+        .flow-arrow {
+            color: #e94560;
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .btn {
+            background-color: #e94560;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #e94560;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="infografico-container">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black uppercase text-shadow text-[#e94560]">Mais Esperto que o Diabo</h1>
+            <p class="text-lg md:text-xl text-gray-200 mt-2">Um mergulho na filosofia de Napoleon Hill sobre liberdade e sucesso.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+
+            <section class="md:col-span-2 bg-black bg-opacity-30 rounded-lg shadow-2xl p-6 md:p-8 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-[#e94560]">A Batalha pela Mente Humana</h2>
+                <p class="text-gray-200 max-w-3xl mx-auto mb-6">Segundo a obra, o "Diabo" não é uma entidade, mas uma força de energia negativa que controla a mente daqueles que vivem com medo e indecisão. A grande maioria da humanidade está sob seu domínio.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="controleMentalChart"></canvas>
+                </div>
+                <p class="mt-4 text-gray-300">Cada visualização é acompanhada por um texto que explica o que ela mostra, fornecendo contexto da obra e destacando a principal lição.</p>
+            </section>
+
+            <section class="card rounded-lg shadow-lg p-6">
+                <h3 class="text-2xl font-bold mb-4 text-center text-[#e94560]">As Armas do Diabo: Os 6 Medos Básicos</h3>
+                <p class="text-gray-300 mb-6 text-center">O medo é a principal ferramenta de controle. O Diabo explora seis medos fundamentais para paralisar o pensamento independente e a ação.</p>
+                <div class="chart-container h-80">
+                    <canvas id="medosChart"></canvas>
+                </div>
+                 <p class="mt-4 text-gray-400 text-sm">O medo da pobreza e da morte são apontados como os mais eficazes para aprisionar a mente humana.</p>
+            </section>
+
+            <section class="card rounded-lg shadow-lg p-6">
+                <h3 class="text-2xl font-bold mb-4 text-center text-[#e94560]">O Hábito da Alienação</h3>
+                <p class="text-gray-300 mb-6 text-center">A "Alienação" é o estado de viver sem propósito, permitindo que circunstâncias externas ditem o rumo da vida. É a porta de entrada para o domínio do Diabo.</p>
+                <div class="space-y-4">
+                    <div class="flow-item p-4 rounded-lg text-center">
+                        <p class="font-bold text-lg">Falta de Propósito Definido</p>
+                        <p class="text-sm text-gray-200">A pessoa não sabe o que quer da vida.</p>
+                    </div>
+                    <div class="flex justify-center items-center">
+                        <span class="flow-arrow">&darr;</span>
+                    </div>
+                    <div class="flow-item p-4 rounded-lg text-center">
+                        <p class="font-bold text-lg">Influência do Meio</p>
+                        <p class="text-sm text-gray-200">Absorve pensamentos e medos de outros.</p>
+                    </div>
+                     <div class="flex justify-center items-center">
+                        <span class="flow-arrow">&darr;</span>
+                    </div>
+                    <div class="flow-item p-4 rounded-lg text-center">
+                        <p class="font-bold text-lg">Ritmo Hipnótico</p>
+                        <p class="text-sm text-gray-200">O hábito da passividade se torna permanente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 bg-black bg-opacity-30 rounded-lg shadow-2xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold mb-6 text-center text-[#e94560]">Os 7 Princípios da Liberdade</h2>
+                <p class="text-gray-200 max-w-3xl mx-auto mb-8 text-center">Para se tornar "mais esperto que o Diabo", Hill apresenta sete princípios que, quando aplicados, quebram o ciclo da alienação e levam à autodeterminação.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-2">1</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Propósito Definido</h4>
+                        <p class="text-sm text-gray-300">Saber exatamente o que se quer da vida.</p>
+                    </div>
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-2">2</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Domínio sobre si mesmo</h4>
+                        <p class="text-sm text-gray-300">Controlar os próprios apetites e emoções.</p>
+                    </div>
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-2">3</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Aprender com a Adversidade</h4>
+                        <p class="text-sm text-gray-300">Encontrar a semente da vantagem em cada fracasso.</p>
+                    </div>
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-2">4</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Controlar a Influência do Meio</h4>
+                        <p class="text-sm text-gray-300">Escolher associações que elevem e inspirem.</p>
+                    </div>
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-2">5</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Tempo (Usado com sabedoria)</h4>
+                        <p class="text-sm text-gray-300">Dar permanência a hábitos positivos.</p>
+                    </div>
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-2">6</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Harmonia</h4>
+                        <p class="text-sm text-gray-300">Alinhar pensamentos, ações e ambiente.</p>
+                    </div>
+                    <div class="card p-4 text-center rounded-lg hover:shadow-xl transition-shadow col-span-1 sm:col-span-2 lg:col-span-4">
+                        <div class="text-4xl mb-2">7</div>
+                        <h4 class="font-bold text-lg text-[#e94560]">Cautela</h4>
+                        <p class="text-sm text-gray-300">Pensar antes de agir e evitar decisões precipitadas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 bg-black bg-opacity-30 rounded-lg shadow-2xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold mb-6 text-center text-[#16c79a]">Ferramentas para a Autodeterminação ✨</h2>
+                <p class="text-gray-200 max-w-3xl mx-auto mb-8 text-center">Use o poder do pensamento definido com a ajuda de ferramentas interativas baseadas na API Gemini.</p>
+
+                <div class="card rounded-lg p-6 mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-[#e94560]">Gerador de Propósito Definido</h3>
+                    <p class="text-gray-300 mb-4">Embarque na sua jornada. Descreva o que você mais deseja alcançar. Clique para gerar um propósito e um plano de ação inspirados nos ensinamentos do livro.</p>
+                    <textarea id="propositoInput" class="w-full bg-gray-800 text-gray-100 rounded-md p-3 mb-4 h-24 focus:outline-none focus:ring-2 focus:ring-[#e94560]" placeholder="Ex: Eu quero ser um escritor de sucesso."></textarea>
+                    <div class="flex flex-col sm:flex-row items-center justify-between">
+                        <button id="gerarPropositoBtn" class="btn flex items-center justify-center space-x-2 w-full sm:w-auto mb-4 sm:mb-0">
+                            <span class="text-lg">Gerar Propósito Definido ✨</span>
+                        </button>
+                        <div id="propositoLoading" class="loader hidden"></div>
+                    </div>
+                    <div id="propositoOutput" class="mt-4 p-4 rounded-lg bg-gray-800 text-gray-100 hidden"></div>
+                </div>
+
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-[#e94560]">Analisador de Hábitos</h3>
+                    <p class="text-gray-300 mb-4">Insira um hábito seu e veja se ele é de "alienação" ou "autodeterminação", segundo a filosofia de Napoleon Hill.</p>
+                    <textarea id="habitoInput" class="w-full bg-gray-800 text-gray-100 rounded-md p-3 mb-4 h-24 focus:outline-none focus:ring-2 focus:ring-[#e94560]" placeholder="Ex: Eu leio 10 páginas de um livro sobre finanças todos os dias."></textarea>
+                    <div class="flex flex-col sm:flex-row items-center justify-between">
+                        <button id="analisarHabitoBtn" class="btn flex items-center justify-center space-x-2 w-full sm:w-auto mb-4 sm:mb-0">
+                            <span class="text-lg">Analisar Hábito ✨</span>
+                        </button>
+                         <div id="habitoLoading" class="loader hidden"></div>
+                    </div>
+                    <div id="habitoOutput" class="mt-4 p-4 rounded-lg bg-gray-800 text-gray-100 hidden"></div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function wrapLabel(label) {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+        
+        const palette = {
+            background: '#1a1a2e', card: '#16213e', accent: '#e94560',
+            text: '#ffffff', textMuted: '#a0a0a0',
+            chartColors: ['#e94560', '#f8b400', '#16c79a', '#5438dc', '#ff6666', '#47b5ff']
+        };
+
+        const controleMentalCtx = document.getElementById('controleMentalChart').getContext('2d');
+        new Chart(controleMentalCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Controlados pelo Diabo (Alienados)', 'Não Alienados (Autodeterminados)'],
+                datasets: [{
+                    label: 'Controle da Mente Humana', data: [98, 2],
+                    backgroundColor: [palette.accent, palette.chartColors[2]],
+                    borderColor: palette.card, borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: palette.textMuted } },
+                    title: { display: true, text: 'Proporção de Controle Mental (98% vs 2%)', color: palette.text, font: { size: 16 } },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        });
+
+        const medosCtx = document.getElementById('medosChart').getContext('2d');
+        const medosLabels = ['Medo da Pobreza', 'Medo da Crítica', 'Medo da Perda da Saúde', 'Medo da Perda do Amor', 'Medo da Velhice', 'Medo da Morte'];
+        new Chart(medosCtx, {
+            type: 'bar',
+            data: {
+                labels: medosLabels.map(wrapLabel),
+                datasets: [{
+                    label: 'Impacto do Medo', data: [95, 75, 70, 60, 80, 98],
+                    backgroundColor: palette.chartColors,
+                    borderColor: palette.accent, borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Nível de Influência dos Medos Básicos', color: palette.text, font: { size: 14 } },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+                scales: {
+                    x: { ticks: { color: palette.textMuted }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+                    y: { ticks: { color: palette.textMuted }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+                }
+            }
+        });
+
+        // ===================================================================================
+        // FUNÇÃO ATUALIZADA PARA CHAMAR O SERVIDOR INTERMEDIÁRIO (PROXY)
+        // ===================================================================================
+        async function callGeminiAPI(prompt, outputElement, loadingElement) {
+            loadingElement.classList.remove('hidden');
+            outputElement.classList.add('hidden');
+            
+            try {
+                // A URL agora aponta para o seu servidor.
+                // Se você hospedar em um lugar como a Vercel, a URL será algo como '/api/gemini-proxy'
+                const proxyUrl = '/api/gemini-proxy'; 
+
+                const response = await fetch(proxyUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt }) // Envia o prompt no corpo da requisição
+                });
+                
+                if (!response.ok) {
+                    const errorResult = await response.json();
+                    throw new Error(errorResult.error || `Erro na chamada ao servidor: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (text) {
+                    outputElement.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                } else {
+                    outputElement.innerHTML = "Desculpe, não foi possível gerar a resposta. A resposta da API estava vazia.";
+                }
+            } catch (error) {
+                outputElement.innerHTML = `<strong>Ocorreu um erro:</strong> ${error.message}`;
+                console.error("Erro na chamada da API via proxy:", error);
+            } finally {
+                loadingElement.classList.add('hidden');
+                outputElement.classList.remove('hidden');
+            }
+        }
+
+        const gerarPropositoBtn = document.getElementById('gerarPropositoBtn');
+        gerarPropositoBtn.addEventListener('click', () => {
+            const propositoInput = document.getElementById('propositoInput').value;
+            if (!propositoInput) return;
+            const prompt = `Como Napoleon Hill, com a filosofia de "Mais Esperto que o Diabo", crie um **Propósito Definido** e um **Plano de Ação** simples em 3 passos para o seguinte objetivo: "${propositoInput}". O plano deve ser focado em autodeterminação e quebrar a alienação. Use um tom direto e motivador.`;
+            callGeminiAPI(prompt, document.getElementById('propositoOutput'), document.getElementById('propositoLoading'));
+        });
+
+        const analisarHabitoBtn = document.getElementById('analisarHabitoBtn');
+        analisarHabitoBtn.addEventListener('click', () => {
+            const habitoInput = document.getElementById('habitoInput').value;
+            if (!habitoInput) return;
+            const prompt = `Analise o seguinte hábito: "${habitoInput}". De acordo com a filosofia de Napoleon Hill, classifique este hábito como de **"Alienado"** ou **"Não Alienado"** e justifique em 2 frases, citando princípios do livro (como Propósito Definido, Ritmo Hipnótico, Autodisciplina).`;
+            callGeminiAPI(prompt, document.getElementById('habitoOutput'), document.getElementById('habitoLoading'));
+        });
+    </script>
+</body>
+</html>
